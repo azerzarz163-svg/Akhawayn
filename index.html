@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لقمة مغربية - سناك مغربي أصيل</title>
+    <!-- استخدام خط جميل يدعم العربية -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&amp;display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #fdfaf3;
+            color: #4a3b2f;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* الهيدر */
+        header {
+            background: linear-gradient(135deg, #c0392b, #e67e22);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        /* العرض الخاص */
+        .offer-banner {
+            background: #f39c12;
+            color: #3e2723;
+            text-align: center;
+            padding: 15px;
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin: 25px 0;
+            border-radius: 12px;
+            animation: pulse 2s infinite;
+            box-shadow: 0 4px 10px rgba(243, 156, 18, 0.4);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        /* قسم القائمة */
+        .menu-section {
+            margin: 40px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: #c0392b;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 120px;
+            height: 4px;
+            background: #e67e22;
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+            padding-bottom: 20px;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #f5e6d3;
+            display: block;
+        }
+
+        /* مكان محجوز للصور في حال عدم وجود روابط */
+        .img-placeholder {
+            background: linear-gradient(45deg, #f5e6d3, #e8d5b7);
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .menu-item h3 {
+            margin: 15px 0 5px;
+            color: #c0392b;
+            font-size: 1.5rem;
+        }
+
+        .menu-item .price {
+            color: #e67e22;
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin: 5px 0;
+        }
+
+        .menu-item p {
+            color: #6b5b4f;
+            padding: 0 15px;
+            font-size: 0.95rem;
+        }
+
+        /* قسم من نحن */
+        .about {
+            background: #fff7e6;
+            padding: 50px 20px;
+            border-radius: 30px;
+            margin: 50px 0;
+            text-align: center;
+        }
+
+        .about h2 {
+            color: #c0392b;
+            margin-bottom: 20px;
+        }
+
+        .about p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        /* نموذج الطلب */
+        .order-section {
+            background: white;
+            padding: 40px 25px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin: 40px 0;
+        }
+
+        .order-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .order-form input,
+        .order-form textarea {
+            padding: 15px;
+            border: 2px solid #e8d5b7;
+            border-radius: 12px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            background: #fdfaf3;
+            transition: border 0.3s;
+        }
+
+        .order-form input:focus,
+        .order-form textarea:focus {
+            border-color: #e67e22;
+            outline: none;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 16px 30px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .whatsapp-btn:hover {
+            background: #128C7E;
+            transform: scale(1.02);
+        }
+
+        /* الفوتر */
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #8b7a6b;
+            margin-top: 40px;
+            border-top: 1px solid #e8d5b7;
+        }
+
+        /* استجابة للجوال */
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            .offer-banner {
+                font-size: 1rem;
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🥘 لقمة مغربية</h1>
+            <p>أصالة الطعم المغربي في كل لقمة</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- بانر العرض -->
+        <div class="offer-banner">
+            🎉 عرض الافتتاح: توصيل مجاني لجميع الطلبات فوق 50 درهم! 🎉
+        </div>
+
+        <!-- قائمة السناك -->
+        <section class="menu-section">
+            <h2 class="section-title">🍽️ قائمتنا الشهية</h2>
+            <div class="menu-grid">
+                <!-- عنصر 1 -->
+                <div class="menu-item">
+                    <div class="img-placeholder">🥣</div>
+                    <h3>بيصارة</h3>
+                    <div class="price">15 درهم</div>
+                    <p>شوربة الفول المجفف التقليدية بزيت الزيتون والكمون.</p>
+                </div>
+                <!-- عنصر 2 -->
+                <div class="menu-item">
+                    <div class="img-placeholder">🥟</div>
+                    <h3>بريوات</h3>
+                    <div class="price">20 درهم</div>
+                    <p>مثلثات محشوة باللحم أو الدجاج والجبن، مقلية ومقرمشة.</p>
+                </div>
+                <!-- عنصر 3 -->
+                <div class="menu-item">
+                    <div class="img-placeholder">🥚</div>
+                    <h3>بيض بالزعتر</h3>
+                    <div class="price">12 درهم</div>
+                    <p>بيض بلدي طازج مع الزعتر البري وزيت الزيتون الفاخر.</p>
+                </div>
+                <!-- عنصر 4 -->
+                <div class="menu-item">
+                    <div class="img-placeholder">🍞</div>
+                    <h3>مسمن</h3>
+                    <div class="price">10 درهم</div>
+                    <p>فطائر مغربية مورقة تذوب في الفم، تقدم مع العسل.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم من نحن -->
+        <section class="about">
+            <h2>👨‍🍳 قصتنا</h2>
+            <p>
+                "لقمة مغربية" بدأت من مطبخ منزلي صغير، بشغف تقديم ألذ السناكات التقليدية المغربية. 
+                كل أطباقنا تُحضّر يومياً بمكونات طازجة ووصفات أصيلة توارثناها. 
+                هدفنا أن ننقلك إلى أزقة المغرب العتيقة مع كل قضمة.
+            </p>
+        </section>
+
+        <!-- قسم الطلب -->
+        <section class="order-section">
+            <h2 class="section-title">📲 اطلب الآن عبر واتساب</h2>
+            <form class="order-form" id="orderForm">
+                <input type="text" id="name" placeholder="الاسم الكامل *" required>
+                <input type="tel" id="phone" placeholder="رقم الهاتف *" required>
+                <textarea id="orderDetails" rows="4" placeholder="تفاصيل طلبك... مثال: 2 بيصارة + 3 بريوات لحم"></textarea>
+                <button type="submit" class="whatsapp-btn">
+                    🟢 أرسل الطلب عبر واتساب
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 لقمة مغربية - جميع الحقوق محفوظة | الدار البيضاء، المغرب</p>
+    </footer>
+
+    <script>
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // استبدل برقم هاتفك بصيغة دولية (مثال: 2126XXXXXX للمغرب)
+            const phoneNumber = '212600000000'; // <-- غير هذا الرقم برقم واتساب الخاص بك
+            
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const order = document.getElementById('orderDetails').value.trim();
+            
+            if (!name || !phone) {
+                alert('الرجاء ملء الاسم ورقم الهاتف على الأقل');
+                return;
+            }
+            
+            const message = `مرحباً، اسمي ${name}%0Aرقم هاتفي: ${phone}%0Aالطلب: ${order || 'لم يتم تحديد تفاصيل إضافية'}`;
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
+            
+            window.open(whatsappUrl, '_blank');
+        });
+    </script>
+</body>
+</html>
